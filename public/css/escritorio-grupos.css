@@ -1,0 +1,54 @@
+/* Estilos modernos para las tarjetas de grupos en el escritorio */
+.group-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+  padding: 24px 16px 16px 16px;
+  text-align: center;
+  transition: box-shadow 0.2s;
+  border: 1px solid #e0e0e0;
+}
+.group-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+}
+.group-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.group-title {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+.group-count {
+  font-size: 1em;
+  color: #888;
+  margin-bottom: 12px;
+}
+.group-btn {
+  margin-top: 10px;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .group-card {
+    padding: 12px 4px 8px 4px;
+  }
+  .group-title {
+    font-size: 1em;
+  }
+  .group-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4em;
+  }
+}

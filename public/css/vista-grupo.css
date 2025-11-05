@@ -1,0 +1,286 @@
+:root {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #0ea5e9;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --border: #e2e8f0;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.content-wrapper {
+  padding: 30px;
+}
+
+/* ===== CABECERA ELEGANTE ===== */
+.grupo-header {
+  background: linear-gradient(135deg, #ffffff, #f1f5f9);
+  border-radius: 16px;
+  padding: 1rem 2rem;
+  box-shadow: var(--shadow);
+ margin-bottom: 1.2rem; 
+}
+
+.grupo-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.grupo-titulo h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+
+.grupo-titulo h1::before {
+  content: "\f19d";
+  font-family: "FontAwesome";
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+/* ===== BOTÓN AGREGAR ===== */
+.btn-agregar {
+  background:  #345574;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-agregar:hover {
+  background: #244a6d;
+  transform: translateY(-2px);
+}
+
+/* ===== BOTONES DE NAVEGACIÓN ===== */
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-opcion {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.btn-opcion i {
+  font-size: 1.2rem;
+}
+
+.btn-opcion.asistencia { background: #4f9e6c; }
+.btn-opcion.conducta { background: #699eb9; }
+.btn-opcion.calificaciones { background: #d6bf78; color: #1e293b; }
+.btn-opcion.cursos { background: #4f9e6c; }
+.btn-opcion.listas { background: #699eb9; }
+
+.btn-opcion:hover {
+  filter: brightness(1.1);
+  transform: translateY(-3px);
+}
+
+/* ===== TABLAS ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.table thead th {
+  background: #f8fafc;
+  color: var(--text);
+  font-weight: 700;
+  padding: 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+
+.table tbody td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-hover tbody tr:hover {
+  background: #f1f5f9;
+}
+
+/* ===== FORMULARIOS ===== */
+#formularioregistros {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  margin-top: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #334155;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(14,165,233,0.2);
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .grupo-titulo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .grupo-botones {
+    justify-content: flex-start;
+  }
+
+  .content-wrapper {
+    padding: 15px;
+  }
+}
+.table .btn {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  border-radius: 5px;
+}
+.table .btn i {
+  font-size: 0.92rem;
+}
+
+/* ===== Colores personalizados de botones de acción ===== */
+.table .btn-primary {
+  background: #345574; /* Azul elegante */
+  color: #fff;
+  border: none;
+}
+
+.table .btn-danger {
+  background: #c0392b; /* Rojo más suave */
+  color: #fff;
+  border: none;
+}
+
+.table .btn-warning {
+  background: #35588b; /* Amarillo dorado profesional */
+  color: #fff;
+  border: none;
+}
+
+.table .btn-success {
+  background: #4f9e6c; /* Verde armónico con tu cabecera */
+  color: #fff;
+  border: none;
+}
+
+.table .btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+
+
+
+
+/* La tarjeta envolvente (para tabla y formulario) */
+.box{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+
+/* Aire parejo con DataTables dentro de la .box */
+.dataTables_wrapper{
+  padding: 12px 18px 16px;
+}
+
+/* Opcional: que el header tenga la misma sensación de borde a contenido */
+.grupo-header{ padding: 22px 22px; }
+.table thead th, .table tbody td{ padding: 14px 18px; }
