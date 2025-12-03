@@ -19,8 +19,40 @@ $c1_note=isset($_POST["c1_nota"])? limpiarCadena($_POST["c1_nota"]):"";
 $team_id=isset($_POST["idgrupo"])? limpiarCadena($_POST["idgrupo"]):"";
 $user_id=$_SESSION["idusuario"];
 
+// Funciones de validación
+function validarEmailBackend($email) {
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+function validarTelefonoBackend($telefono) {
+    return preg_match('/^[0-9]{9}$/', $telefono); // Exactamente 9 dígitos
+}
+
 switch ($_GET["op"]) {
 	case 'guardaryeditar':
+
+    // Validar campos obligatorios
+    if (empty($email)) {
+        echo "Error: El campo email es obligatorio";
+        break;
+    }
+    
+    if (empty($phone)) {
+        echo "Error: El campo teléfono es obligatorio";
+        break;
+    }
+    
+    // Validar formato email
+    if (!validarEmailBackend($email)) {
+        echo "Error: El formato del email no es válido. Use formato: usuario@dominio.com";
+        break;
+    }
+    
+    // Validar formato teléfono
+    if (!validarTelefonoBackend($phone)) {
+        echo "Error: El teléfono debe contener exactamente 9 dígitos";
+        break;
+    }
 
 	if (!file_exists($_FILES['imagen']['tmp_name'])|| !is_uploaded_file($_FILES['imagen']['tmp_name'])) {
 		$image=$_POST["imagenactual"];
@@ -79,4 +111,4 @@ switch ($_GET["op"]) {
 		echo json_encode($results);
 		break;
 }
- ?>
+?>

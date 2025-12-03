@@ -1,67 +1,125 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>SIS | School</title>
-    <!-- Tell the browser to be responsive to screen width -->
-    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-    <!-- Bootstrap 3.3.5 -->
-    <link rel="stylesheet" href="../public/css/bootstrap.min.css">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="../public/css/font-awesome.css">
-   
-    <!-- Theme style -->
-    <link rel="stylesheet" href="../public/css/AdminLTE.min.css">
-    <!-- iCheck -->
-    <link rel="stylesheet" href="../public/css/blue.css">
-    <link rel="shortcut icon" href="../public/img/favicon.ico">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Colegio | Jose Antonio Encinas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
-  </head>
-  <body class="hold-transition login-page">
-    <div class="login-box">
-      <div class="login-logo">
-       <a href="https://compartiendocodigos.com"><b>SIS</b>School</a>
-      </div><!-- /.login-logo -->
-      <div class="login-box-body">
-        <p class="login-box-msg">Ingrese sus datos de Acceso</p>
-        <form method="post" id="frmAcceso">
-          <div class="form-group has-feedback">
+<link rel="shortcut icon" href="../public/img/favicon.ico">
+<link rel="stylesheet" href="../public/css/bootstrap.min.css">
+<link rel="stylesheet" href="../public/css/font-awesome.css">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0A2342, #2E8BC0);
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .login-card {
+        width: 380px;
+        background: #ffffffee;
+        border-radius: 18px;
+        padding: 40px 35px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        animation: fadeIn 0.6s ease;
+        backdrop-filter: blur(4px);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+        width: 110px;
+        display: block;
+        margin: 0 auto 10px auto;
+    }
+
+    h2 {
+        text-align: center;
+        color: #0A2342;
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+
+    .form-control {
+        height: 45px;
+        border-radius: 12px;
+        border: 1px solid #d3d3d3;
+        padding-left: 40px;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #2E8BC0;
+        box-shadow: 0 0 5px rgba(46,139,192,0.5);
+    }
+
+    .icon-input {
+        position: absolute;
+        left: 13px;
+        top: 11px;
+        color: #2E8BC0;
+        font-size: 18px;
+    }
+
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .btn-login {
+        width: 100%;
+        height: 45px;
+        background: #2E8BC0;
+        border: none;
+        color: white;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover {
+        background: #1b678d;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <img src="../public/img/logo2.png" class="logo" alt="Logo">
+    <h2>I.E. JOSÉ ANTONIO ENCINAS</h2>
+
+    <form method="post" id="frmAcceso">
+        
+        <div class="input-group">
+            <i class="fa fa-user icon-input"></i>
             <input type="text" id="logina" name="logina" class="form-control" placeholder="Usuario">
-            <span class="fa fa-user form-control-feedback"></span>
-          </div>
-          <div class="form-group has-feedback">
-            <input type="password" id="clavea" name="clavea" class="form-control" placeholder="Password">
-            <span class="fa fa-key form-control-feedback"></span>
-          </div>
-          <div class="row">
-            <div class="col-xs-8">
-              
-            </div><!-- /.col -->
-            <div class="col-xs-4">
-              <button type="submit" class="btn btn-primary btn-block btn-flat">Ingresar</button>
-            </div><!-- /.col -->
-          </div>
-        </form>        
+        </div>
 
-      </div><!-- /.login-box-body -->
-    </div><!-- /.login-box -->
+        <div class="input-group">
+            <i class="fa fa-key icon-input"></i>
+            <input type="password" id="clavea" name="clavea" class="form-control" placeholder="Contraseña">
+        </div>
 
-    <!-- jQuery -->
-    <script src="../public/js/jquery-3.1.1.min.js"></script>
-    <!-- Bootstrap 3.3.5 -->
-    <script src="../public/js/bootstrap.min.js"></script>
-     <!-- Bootbox -->
-    <script src="../public/js/bootbox.min.js"></script>
+        <button type="submit" class="btn-login">Ingresar</button>
 
-    <script type="text/javascript" src="scripts/login.js"></script>
+    </form>
+</div>
 
+<script src="../public/js/jquery-3.1.1.min.js"></script>
+<script src="../public/js/bootstrap.min.js"></script>
+<script src="../public/js/bootbox.min.js"></script>
+<script src="scripts/login.js"></script>
 
-  </body>
-</html> 
+</body>
+</html>

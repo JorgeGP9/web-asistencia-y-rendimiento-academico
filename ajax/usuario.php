@@ -18,8 +18,31 @@ $login=isset($_POST["login"])? limpiarCadena($_POST["login"]):"";
 $clave=isset($_POST["clave"])? limpiarCadena($_POST["clave"]):"";
 $imagen=isset($_POST["imagen"])? limpiarCadena($_POST["imagen"]):"";
 
+// Funciones de validación
+function validarEmailBackend($email) {
+    if (empty($email)) return true; // Email no es obligatorio en usuarios
+    return filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+}
+
+function validarTelefonoBackend($telefono) {
+    if (empty($telefono)) return true; // Teléfono no es obligatorio en usuarios
+    return preg_match('/^[0-9]{9}$/', $telefono); // Exactamente 9 dígitos
+}
+
 switch ($_GET["op"]) {
 	case 'guardaryeditar':
+
+    // Validar formato email si se proporciona
+    if (!empty($email) && !validarEmailBackend($email)) {
+        echo "Error: El formato del email no es válido. Use formato: usuario@dominio.com";
+        break;
+    }
+    
+    // Validar formato teléfono si se proporciona
+    if (!empty($telefono) && !validarTelefonoBackend($telefono)) {
+        echo "Error: El teléfono debe contener exactamente 9 dígitos";
+        break;
+    }
 
 		if (!file_exists($_FILES['imagen']['tmp_name'])|| !is_uploaded_file($_FILES['imagen']['tmp_name'])) 
 		{

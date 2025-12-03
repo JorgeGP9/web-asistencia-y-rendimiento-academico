@@ -1,19 +1,113 @@
 var tabla;
 
+// Funciones de validación
+function validarEmail(email) {
+    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    return regex.test(email);
+}
+
+function validarTelefono(telefono) {
+    const regex = /^[0-9]{9}$/; // Exactamente 9 dígitos
+    return regex.test(telefono);
+}
+
+// Funciones de validación en tiempo real
+function validarCampoEmail() {
+    const email = $('#email').val().trim();
+    const emailError = $('#emailError');
+    
+    if (email && !validarEmail(email)) {
+        emailError.show();
+        $('#email').addClass('is-invalid');
+        return false;
+    } else {
+        emailError.hide();
+        $('#email').removeClass('is-invalid');
+        return true;
+    }
+}
+
+function validarCampoTelefono() {
+    const telefono = $('#telefono').val().trim();
+    const telefonoError = $('#telefonoError');
+    
+    if (telefono && !validarTelefono(telefono)) {
+        telefonoError.show();
+        $('#telefono').addClass('is-invalid');
+        return false;
+    } else {
+        telefonoError.hide();
+        $('#telefono').removeClass('is-invalid');
+        return true;
+    }
+}
+
+// Función de validación completa antes de enviar
+function validarFormulario() {
+    const email = $('#email').val().trim();
+    const telefono = $('#telefono').val().trim();
+    
+    // Validar email
+    if (!email) {
+        bootbox.alert("El campo email es obligatorio");
+        $('#email').focus();
+        return false;
+    }
+    
+    if (!validarEmail(email)) {
+        bootbox.alert("Por favor, ingrese un email válido (ejemplo: usuario@dominio.com)");
+        $('#email').focus();
+        return false;
+    }
+    
+    // Validar teléfono
+    if (!telefono) {
+        bootbox.alert("El campo teléfono es obligatorio");
+        $('#telefono').focus();
+        return false;
+    }
+    
+    if (!validarTelefono(telefono)) {
+        bootbox.alert("El teléfono debe contener exactamente 9 dígitos");
+        $('#telefono').focus();
+        return false;
+    }
+    
+    return true;
+}
+
 //funcion que se ejecuta al inicio
 function init(){
    mostrarform(false);
    listar();
 
    $("#formulario").on("submit",function(e){
-   	guardaryeditar(e);
+    // Validar antes de enviar
+    if (!validarFormulario()) {
+        e.preventDefault();
+        return false;
+    }
+    guardaryeditar(e);
    })
 
    //cargamos los items al celect categoria
-
    $("#imagenmuestra").hide();
    $("#btnagregar").on("click", function() {
       mostrarform(true);
+   });
+   
+   // Agregar validación en tiempo real
+   $('#email').on('blur', function() {
+        validarCampoEmail();
+   });
+   
+   $('#telefono').on('blur', function() {
+        validarCampoTelefono();
+   });
+
+   // Limitar a solo números y máximo 9 caracteres
+   $('#telefono').on('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 9);
    });
 }
 
@@ -29,6 +123,13 @@ function limpiar(){
 	$("#imagenactual").val("");
 	$("#print").hide();
 	$("#idalumno").val("");
+	// Limpiar validaciones
+    $("#emailError").hide();
+    $("#telefonoError").hide();
+    $("#email").removeClass('is-invalid');
+    $("#telefono").removeClass('is-invalid');
+    $("#email").val("");
+    $("#telefono").val("");
 }
  
 //funcion mostrar formulario

@@ -23,13 +23,10 @@ if ($_SESSION['grupos'] == 1) {
   $reg = $rspta->fetch_object();
   $nombre_grupo = $reg->nombre;
 ?>
-
 <div class="content-wrapper">
   <section class="content">
-
     <!-- CONTENEDOR COMÚN DE ANCHO -->
     <div class="page-width">
-
       <!-- ===== Header del grupo ===== -->
       <div class="grupo-header">
         <div class="grupo-titulo">
@@ -38,7 +35,6 @@ if ($_SESSION['grupos'] == 1) {
             <i class="fa fa-plus-circle"></i> Agregar Alumno
           </button>
         </div>
-
         <div class="grupo-botones">
           <a id="btnasistencia" href="asistencia.php?idgrupo=<?php echo $idgrupo; ?>" class="btn-opcion asistencia">
             <i class='fa fa-check'></i> Asistencia
@@ -57,7 +53,6 @@ if ($_SESSION['grupos'] == 1) {
           </a>
         </div>
       </div>
-
       <!-- ===== Listado (dentro de .box) ===== -->
       <div class="box">
         <div class="panel-body table-responsive" id="listadoregistros">
@@ -74,14 +69,12 @@ if ($_SESSION['grupos'] == 1) {
           </table>
         </div>
       </div>
-
       <!-- ===== Formulario (opcional: también en .box para consistencia) ===== -->
       <div class="box">
         <div class="panel-body" id="formularioregistros">
           <form action="" name="formulario" id="formulario" method="POST">
             <input type="hidden" id="idgrupo" name="idgrupo" value="<?php echo $_GET['idgrupo']; ?>">
             <input type="hidden" name="idalumno" id="idalumno">
-
             <div class="form-row">
               <div class="form-group">
                 <label>Nombres(*):</label>
@@ -97,11 +90,13 @@ if ($_SESSION['grupos'] == 1) {
               </div>
               <div class="form-group">
                 <label>Email(*):</label>
-                <input class="form-control" type="email" name="email" id="email" placeholder="ejemplo@correo.com">
+                <input class="form-control" type="email" name="email" id="email" placeholder="ejemplo@correo.com" required>
+                <small class="text-danger" id="emailError" style="display:none;">Formato de email inválido (ejemplo: usuario@dominio.com)</small>
               </div>
               <div class="form-group">
                 <label>Teléfono(*):</label>
-                <input class="form-control" type="text" name="telefono" id="telefono" placeholder="Teléfono" required>
+                <input class="form-control" type="tel" name="telefono" id="telefono" placeholder="Teléfono (9 dígitos)" maxlength="9" required>
+                <small class="text-danger" id="telefonoError" style="display:none;">El teléfono debe contener exactamente 9 dígitos</small>
               </div>
               <div class="form-group">
                 <label>Imagen:</label>
@@ -110,7 +105,6 @@ if ($_SESSION['grupos'] == 1) {
                 <img src="" alt="" width="150" id="imagenmuestra" style="margin-top:10px;border-radius:10px;">
               </div>
             </div>
-
             <div class="form-actions">
               <button class="btn btn-primary" type="submit" id="btnGuardar">
                 <i class="fa fa-save"></i> Guardar
@@ -122,13 +116,9 @@ if ($_SESSION['grupos'] == 1) {
           </form>
         </div>
       </div>
-
     </div><!-- /.page-width -->
-
   </section>
 </div>
-
-
 <?php 
 } else {
   require 'noacceso.php';

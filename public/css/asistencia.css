@@ -1,0 +1,146 @@
+/* ==== VARIABLES ==== */
+:root {
+    --bg: #f9fafb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #0ea5e9;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --border: #e2e8f0;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.content-wrapper {
+    padding: 30px;
+}
+
+.page-width {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================================
+   ==========   HEADER PRINCIPAL   ==========
+   ========================================= */
+.grupo-header {
+    background: linear-gradient(135deg, #ffffff, #f1f5f9);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+}
+
+.grupo-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.grupo-titulo h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ICONO DEL TÍTULO */
+.grupo-titulo h1::before {
+    content: "\f03a";     /* ICONO LISTA */
+    font-family: "FontAwesome";
+    font-size: 1.8rem;
+    color: var(--primary);
+}
+
+.grupo-titulo h1 span {
+    color: #345574;
+}
+
+/* Botón Volver con el mismo estilo que "Agregar" en GRUPOS */
+.btn-agregar {
+    background: #345574;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.btn-agregar:hover {
+    background: #244a6d;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   ==========   TARJETA (BOX)   ==========
+   ========================================= */
+.box {
+    background: var(--card);
+    padding: 1rem 1rem 1.5rem 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-top: 1rem;
+}
+
+/* =========================================
+   ==========   TABLA  MODERNA   ==========
+   ========================================= */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.table thead th {
+    background: #f8fafc;
+    padding: 14px 18px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+}
+
+.table tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.table-hover tbody tr:hover {
+    background: #f1f5f9;
+}
+
+/* Botones en la tabla */
+.table .btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.table .btn-primary {
+    background: #345574;
+    border: none;
+    color: white;
+}
+
+.table .btn-danger {
+    background: #c0392b;
+    border: none;
+    color: white;
+}
